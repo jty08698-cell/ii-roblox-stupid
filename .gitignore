@@ -1,45 +1,20 @@
-# Ignore Flax project files
-Binaries/
-Cache/
-Logs/
-Output/
-Screenshots/
-*.HotReload.*
+-- Script name: ii
+-- Location: ServerScriptService
 
-# Ignore Visual Studio project files (generated locally)
-*.csproj
-*.sln
+local Players = game:GetService("Players")
 
-# Ignore thumbnails created by Windows
-Thumbs.db
+-- Runs when a player joins the game
+Players.PlayerAdded:Connect(function(player)
+	print("Welcome to the game, " .. player.Name .. "!")
 
-# Ignore files built by Visual Studio
-*.obj
-*.exe
-*.pdb
-*.user
-*.aps
-*.pch
-*.vspscc
-*_i.c
-*_p.c
-*.ncb
-*.suo
-*.tlb
-*.tlh
-*.bak
-*.cache
-*.ilk
-*.log
-[Bb]in
-[Dd]ebug*/
-*.lib
-*.sbr
-obj/
-[Rr]elease*/
-_ReSharper*/
-[Tt]est[Rr]esult*
-.vs/
+	-- Create a leaderstats folder to show stats on the leaderboard
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	leaderstats.Parent = player
 
-# Ignore Nuget packages folder
-packages/
+	local score = Instance.new("IntValue")
+	score.Name = "Score"
+	score.Value = 0
+	score.Parent = leaderstats
+end)
+
